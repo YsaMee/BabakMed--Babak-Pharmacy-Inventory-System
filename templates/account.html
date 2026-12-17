@@ -1,18 +1,44 @@
 {% extends "base.html" %}
 {% block title %}My account · MediStock{% endblock %}
 {% block content %}
-<section class="auth-card wide">
-  <p class="eyebrow">Profile</p>
-  <h1>My account</h1>
-  <p class="muted">Update your username or choose a new password. Your current password is required to save changes.</p>
-  <form method="post">
-    <label>Username<input name="username" value="{{ username }}" required minlength="3" autocomplete="username"></label>
-    <label>Current password<input type="password" name="current_password" required autocomplete="current-password"></label>
-    <label>New password <span class="muted">(leave blank to keep your current password)</span>
-      <input type="password" name="new_password" minlength="8" autocomplete="new-password">
-    </label>
-    <label>Confirm new password<input type="password" name="confirm_password" minlength="8" autocomplete="new-password"></label>
-    <button>Save changes</button>
-  </form>
+<section class="account-page">
+  <header class="page-heading account-heading">
+    <div>
+      <p class="eyebrow">Settings</p>
+      <h1>My account</h1>
+      <p class="muted">Manage your sign-in details and keep your account secure.</p>
+    </div>
+  </header>
+
+  <section class="account-panel" aria-labelledby="account-details-title">
+    <div class="account-panel-heading">
+      <span class="account-avatar" aria-hidden="true">{{ (username or '?')[0]|upper }}</span>
+      <div>
+        <h2 id="account-details-title">Account details</h2>
+        <p class="muted">Your current password is required to save any changes.</p>
+      </div>
+    </div>
+
+    <form method="post" class="account-form">
+      <div class="account-fields">
+        <label>Username
+          <input name="username" value="{{ username }}" required minlength="3" autocomplete="username">
+        </label>
+        <label>Current password
+          <input type="password" name="current_password" required autocomplete="current-password">
+        </label>
+        <label>New password <span class="muted">(optional)</span>
+          <input type="password" name="new_password" minlength="8" autocomplete="new-password" aria-describedby="password-hint">
+        </label>
+        <label>Confirm new password
+          <input type="password" name="confirm_password" minlength="8" autocomplete="new-password" aria-describedby="password-hint">
+        </label>
+      </div>
+      <div class="account-form-footer">
+        <p id="password-hint" class="muted">Leave both new-password fields blank to keep your current password.</p>
+        <button type="submit">Save changes</button>
+      </div>
+    </form>
+  </section>
 </section>
 {% endblock %}
