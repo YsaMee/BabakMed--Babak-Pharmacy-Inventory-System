@@ -23,7 +23,14 @@
     <tbody>
       {% for m in medicines %}
       <tr>
-        <td><strong>{{ m.generic_name }}</strong>{% if m.brand_name %}<small class="subline">Brand: {{ m.brand_name }}</small>{% else %}<small class="subline">No brand recorded</small>{% endif %}</td>
+        <td>
+          <button type="button" class="medicine-name-trigger" aria-haspopup="dialog" aria-controls="medicine-detail-dialog"
+            data-name="{{ m.generic_name }}" data-brand="{{ m.brand_name or '' }}"
+            data-category="{{ m.category }}" data-strength="{{ m.strength }}"
+            data-form="{{ m.dosage_form }}" data-stock="{{ m.quantity }} {{ m.unit }}"
+            data-reorder-level="{{ m.reorder_level }} {{ m.unit }}" data-notes="{{ m.notes or '' }}">{{ m.generic_name }}</button>
+          {% if m.brand_name %}<small class="subline">Brand: {{ m.brand_name }}</small>{% else %}<small class="subline">No brand recorded</small>{% endif %}
+        </td>
         <td><span class="pill neutral">{{ m.category }}</span></td>
         <td>{{ m.dosage_form }}</td>
         <td class="num">{{ m.strength }}</td>
@@ -49,4 +56,50 @@
     </tbody>
   </table>
 </div>
+
+<dialog class="medicine-dialog" id="medicine-detail-dialog" aria-labelledby="medicine-dialog-title">
+  <div class="medicine-dialog-header">
+    <div>
+      <p class="eyebrow">Medicine details</p>
+      <h2 id="medicine-dialog-title"></h2>
+    </div>
+    <button class="medicine-dialog-close" type="button" aria-label="Close medicine details">&times;</button>
+  </div>
+  <dl class="medicine-detail-grid">
+    <div><dt>Brand</dt><dd data-detail="brand"></dd></div>
+    <div><dt>Category</dt><dd data-detail="category"></dd></div>
+    <div><dt>Strength</dt><dd data-detail="strength"></dd></div>
+    <div><dt>Dosage form</dt><dd data-detail="form"></dd></div>
+    <div><dt>Available stock</dt><dd data-detail="stock"></dd></div>
+    <div><dt>Low-stock alert</dt><dd data-detail="reorderLevel"></dd></div>
+  </dl>
+  <section class="medicine-notes">
+    <h3>Notes</h3>
+    <p data-detail="notes"></p>
+  </section>
+</dialog>
+
+<script>
+  const medicineDialog = document.getElementById('medicine-detail-dialog');
+  const medicineDialogTitle = document.getElementById('medicine-dialog-title');
+
+  document.querySelectorAll('.medicine-name-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      medicineDialogTitle.textContent = trigger.dataset.name;
+      medicineDialog.querySelector('[data-detail="brand"]').textContent = trigger.dataset.brand || 'Not recorded';
+      medicineDialog.querySelector('[data-detail="category"]').textContent = trigger.dataset.category;
+      medicineDialog.querySelector('[data-detail="strength"]').textContent = trigger.dataset.strength;
+      medicineDialog.querySelector('[data-detail="form"]').textContent = trigger.dataset.form;
+      medicineDialog.querySelector('[data-detail="stock"]').textContent = trigger.dataset.stock;
+      medicineDialog.querySelector('[data-detail="reorderLevel"]').textContent = trigger.dataset.reorderLevel;
+      medicineDialog.querySelector('[data-detail="notes"]').textContent = trigger.dataset.notes || 'No notes recorded.';
+      medicineDialog.showModal();
+    });
+  });
+
+  medicineDialog.querySelector('.medicine-dialog-close').addEventListener('click', () => medicineDialog.close());
+  medicineDialog.addEventListener('click', (event) => {
+    if (event.target === medicineDialog) medicineDialog.close();
+  });
+</script>
 {% endblock %}
