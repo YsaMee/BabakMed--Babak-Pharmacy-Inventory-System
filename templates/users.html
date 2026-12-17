@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Users · MediStock{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Users</h1><p class="muted">View account names and roles, or reset a user's password.</p></div>
+<a class="button" href="{{ url_for('add_user') }}">Add user</a></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Username</th><th>Role</th><th>Reset password</th></tr></thead><tbody>
+{% for user in users %}
+<tr><td>{{ user.username }}{% if user.id == session.get('user_id') %}<span class="subline">You</span>{% endif %}</td><td><span class="pill {{ 'green' if user.role == 'admin' else 'amber' }}">{{ user.role|capitalize }}</span></td>
+<td>{% if user.id != session.get('user_id') %}<form method="post" action="{{ url_for('reset_user_password', user_id=user.id) }}" class="search">
+<input type="password" name="password" placeholder="New password (8+ characters)" minlength="8" required autocomplete="new-password" aria-label="New password for {{ user.username }}">
+<button>Reset</button></form>{% else %}<span class="muted">Use My account</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="3" class="empty">No user accounts found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

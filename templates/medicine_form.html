@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}{{ heading }} · MediStock{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>{{ heading }}</h1><p class="muted">Different strengths and dosage forms are separate inventory records.</p></div></div>
+<form class="panel form-grid" method="post">
+<label>Medication category *
+<select name="category" required>
+{% for v in ['Analgesic / Pain reliever','Antibiotic','Antihistamine / Allergy','Antipyretic / Fever reducer','Antihypertensive / Blood pressure','Antidiabetic','Dextrose','Oral rehydration salts','Vitamins and supplements','Antacid / Gastrointestinal','Respiratory','Dermatologic / Skin','First aid / Topical antiseptic','Other'] %}
+<option {% if medicine.get('category','Other') == v %}selected{% endif %}>{{ v }}</option>
+{% endfor %}
+</select></label>
+<label>Generic name *<input name="generic_name" required value="{{ medicine.get('generic_name','') }}" placeholder="e.g. Paracetamol"></label>
+<label>Brand name<input name="brand_name" value="{{ medicine.get('brand_name','') }}"></label>
+<label>Strength *<input name="strength" required placeholder="e.g. 500 mg" value="{{ medicine.get('strength','') }}"></label>
+<label>Dosage form *<select name="dosage_form" required>{% for v in ['Tablet','Capsule','Syrup','Suspension','Injection','Cream','Ointment','Drops','Other'] %}<option {% if medicine.get('dosage_form') == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Stock unit<input name="unit" value="{{ medicine.get('unit','pieces') }}" required placeholder="tablets, bottles, vials"></label>
+{% if heading == 'Add medicine' %}<label>Initial quantity<input type="number" min="0" name="quantity" value="{{ medicine.get('quantity',0) }}"></label>{% endif %}
+<label>Low-stock alert level<input type="number" min="0" name="reorder_level" value="{{ medicine.get('reorder_level',10) }}"></label>
+<label class="full">Notes<textarea name="notes" rows="3">{{ medicine.get('notes','') }}</textarea></label>
+<div class="form-actions"><a class="button secondary" href="{{ url_for('medicines') }}">Cancel</a><button>Save medicine</button></div>
+</form>{% endblock %}

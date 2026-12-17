@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Add user · MediStock{% endblock %}
+{% block content %}<section class="auth-card"><h1>Create staff account</h1><p class="muted">Give each staff member their own login. Only admins can create accounts.</p>
+<form method="post"><label>Username<input name="username" required minlength="3"></label><label>Temporary password<input type="password" name="password" required minlength="8"></label><label>Role<select name="role"><option value="staff">Staff — search and view</option><option value="admin">Admin — manage inventory</option></select></label><button>Create account</button></form></section>{% endblock %}

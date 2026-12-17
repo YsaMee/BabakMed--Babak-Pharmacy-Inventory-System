@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Medicines · MediStock{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">INVENTORY</p><h1>Medicines</h1><p class="muted">Search by generic name, brand, or strength.</p></div>
+{% if session.get('role') == 'admin' %}<a class="button" href="{{ url_for('add_medicine') }}">+ Add medicine</a>{% endif %}</div>
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="e.g. Paracetamol, 500mg"><button>Search</button>{% if q %}<a class="button secondary" href="{{ url_for('medicines') }}">Clear</a>{% endif %}</form>
+<div class="panel table-wrap"><table><thead><tr><th>Generic name / Brand</th><th>Category</th><th>Dosage form</th><th>Strength</th><th>Available stock</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for m in medicines %}<tr>
+<td><strong>{{ m.generic_name }}</strong>{% if m.brand_name %}<small class="subline">Brand: {{ m.brand_name }}</small>{% else %}<small class="subline">No brand recorded</small>{% endif %}</td><td>{{ m.category }}</td><td>{{ m.dosage_form }}</td><td>{{ m.strength }}</td><td>{{ m.quantity }} {{ m.unit }}</td>
+<td>{% if m.quantity == 0 %}<span class="pill red">Out of stock</span>{% elif m.quantity <= m.reorder_level %}<span class="pill amber">Low stock</span>{% else %}<span class="pill green">Available</span>{% endif %}</td>
+<td class="actions">{% if session.get('role') == 'admin' %}<a href="{{ url_for('edit_medicine', medicine_id=m.id) }}">Edit</a><a href="{{ url_for('adjust_stock', medicine_id=m.id) }}">Adjust stock</a>{% else %}View only{% endif %}</td>
+</tr>{% else %}<tr><td colspan="7" class="empty">No medicines found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
