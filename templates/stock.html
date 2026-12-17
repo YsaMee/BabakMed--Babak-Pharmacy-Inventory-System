@@ -1,9 +1,23 @@
-{% extends "base.html" %}{% block title %}Adjust stock · MediStock{% endblock %}
-{% block content %}<section class="auth-card wide"><p class="eyebrow">INVENTORY UPDATE</p><h1>Adjust stock</h1><p class="muted">{{ medicine.generic_name }} · {{ medicine.strength }} · {{ medicine.dosage_form }}</p>
-<div class="current-stock">Current stock <strong>{{ medicine.quantity }} {{ medicine.unit }}</strong></div>
-<form method="post">
-<label>Stock change<input type="number" name="change_amount" required placeholder="Example: 50 to add, -3 to remove"></label>
-<label>Reason<input name="reason" required placeholder="e.g. New delivery, damaged stock, correction"></label>
-<p class="muted">Use a positive number to add stock and a negative number to remove stock.</p>
-<div class="form-actions"><a class="button secondary" href="{{ url_for('medicines') }}">Cancel</a><button>Save stock change</button></div>
-</form></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Adjust stock · MediStock{% endblock %}
+{% block content %}
+<section class="auth-card wide">
+  <p class="eyebrow">Inventory update</p>
+  <h1>Adjust stock</h1>
+  <p class="muted">{{ medicine.generic_name }} · {{ medicine.strength }} · {{ medicine.dosage_form }}</p>
+  <div class="current-stock">Current stock <strong>{{ medicine.quantity }} {{ medicine.unit }}</strong></div>
+  <form method="post">
+    <label>Stock change
+      <input type="number" name="change_amount" required placeholder="Example: 50 to add, -3 to remove">
+    </label>
+    <label>Reason
+      <input name="reason" required placeholder="e.g. New delivery, damaged stock, correction">
+    </label>
+    <p class="muted">Use a positive number to add stock and a negative number to remove stock.</p>
+    <div class="form-actions">
+      <a class="button secondary" href="{{ url_for('medicines') }}">Cancel</a>
+      <button>Save stock change</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

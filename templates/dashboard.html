@@ -1,15 +1,59 @@
-{% extends "base.html" %}{% block title %}Dashboard · MediStock{% endblock %}
+{% extends "base.html" %}
+{% from "base.html" import icon %}
+{% block title %}Dashboard · MediStock{% endblock %}
 {% block content %}
-<div class="page-heading"><div><p class="eyebrow">HEALTH CENTER INVENTORY</p><h1>Dashboard</h1><p class="muted">Hello, {{ session.get('username') }}. Here's your current inventory overview.</p></div>
-<a class="button" href="{{ url_for('medicines') }}">View medicines</a></div>
-<div class="stats">
-<div class="stat"><span>Medicine records</span><strong>{{ total }}</strong></div>
-<div class="stat"><span>Total units in stock</span><strong>{{ units }}</strong></div>
-<div class="stat warning"><span>Low-stock medicines</span><strong>{{ low }}</strong></div>
-<div class="stat danger"><span>Out of stock</span><strong>{{ out }}</strong></div>
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">Health center inventory</p>
+    <h1>Dashboard</h1>
+    <p class="muted">Hello, {{ session.get('username') }}. Here's your current inventory overview.</p>
+  </div>
+  <a class="button" href="{{ url_for('medicines') }}">{{ icon('medicines') }} View medicines</a>
 </div>
-<section class="panel"><div class="panel-heading"><h2>Recent stock activity</h2><a href="{{ url_for('history') }}">Full history →</a></div>
-{% if recent %}<div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Change</th><th>New stock</th><th>Reason</th><th>Date</th></tr></thead><tbody>
-{% for row in recent %}<tr><td>{{ row.generic_name }} {{ row.strength }}</td><td class="{{ 'positive' if row.change_amount > 0 else 'negative' }}">{{ '%+d'|format(row.change_amount) }}</td><td>{{ row.quantity }}</td><td>{{ row.reason }}</td><td>{{ row.movement_date }}</td></tr>{% endfor %}
-</tbody></table></div>{% else %}<p class="empty">No stock activity yet. Add your first medicine to get started.</p>{% endif %}</section>
+
+<div class="stats">
+  <div class="stat info">
+    <div class="stat-head"><span>Medicine records</span>{{ icon('layers') }}</div>
+    <strong>{{ total }}</strong>
+  </div>
+  <div class="stat">
+    <div class="stat-head"><span>Total units in stock</span>{{ icon('box') }}</div>
+    <strong>{{ units }}</strong>
+  </div>
+  <div class="stat warning">
+    <div class="stat-head"><span>Low-stock medicines</span>{{ icon('trend-down') }}</div>
+    <strong>{{ low }}</strong>
+  </div>
+  <div class="stat danger">
+    <div class="stat-head"><span>Out of stock</span>{{ icon('x-circle') }}</div>
+    <strong>{{ out }}</strong>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Recent stock activity</h2>
+    <a href="{{ url_for('history') }}">Full history →</a>
+  </div>
+  {% if recent %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Medicine</th><th>Change</th><th>New stock</th><th>Reason</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for row in recent %}
+        <tr>
+          <td><strong>{{ row.generic_name }}</strong><small class="subline">{{ row.strength }} · {{ row.dosage_form }}</small></td>
+          <td class="{{ 'positive' if row.change_amount > 0 else 'negative' }}">{{ '%+d'|format(row.change_amount) }}</td>
+          <td class="num">{{ row.quantity }}</td>
+          <td>{{ row.reason }}</td>
+          <td class="muted num">{{ row.movement_date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">{{ icon('box') }} No stock activity yet. Add your first medicine to get started.</p>
+  {% endif %}
+</section>
 {% endblock %}

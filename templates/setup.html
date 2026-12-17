@@ -1,10 +1,14 @@
-{% extends "base.html" %}{% block title %}First-time setup · MediStock{% endblock %}
-{% block content %}
+{% extends "base.html" %}
+{% block title %}First-time setup · MediStock{% endblock %}
+{% block auth_content %}
 <section class="auth-card">
-<h1>Set up MediStock</h1><p>Create the first administrator account. Keep these credentials private.</p>
-<form method="post">
-<label>Admin username<input name="username" required minlength="3"></label>
-<label>Password<input type="password" name="password" required minlength="8"></label>
-<label>Confirm password<input type="password" name="confirm" required minlength="8"></label>
-<button>Create administrator</button>
-</form></section>{% endblock %}
+  <h1>Set up MediStock</h1>
+  <p>Create the first administrator account. Keep these credentials private.</p>
+  <form method="post">
+    <label>Admin username<input name="username" required minlength="3" autocomplete="username"></label>
+    <label>Password<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+    <label>Confirm password<input type="password" name="confirm" required minlength="8" autocomplete="new-password"></label>
+    <button>Create administrator</button>
+  </form>
+</section>
+{% endblock %}

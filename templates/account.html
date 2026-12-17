@@ -1,13 +1,18 @@
-{% extends "base.html" %}{% block title %}My account · MediStock{% endblock %}
+{% extends "base.html" %}
+{% block title %}My account · MediStock{% endblock %}
 {% block content %}
 <section class="auth-card wide">
-<h1>My account</h1>
-<p class="muted">Update your username or choose a new password. Your current password is required to save changes.</p>
-<form method="post">
-<label>Username<input name="username" value="{{ username }}" required minlength="3" autocomplete="username"></label>
-<label>Current password<input type="password" name="current_password" required autocomplete="current-password"></label>
-<label>New password <span class="muted">(leave blank to keep your current password)</span><input type="password" name="new_password" minlength="8" autocomplete="new-password"></label>
-<label>Confirm new password<input type="password" name="confirm_password" minlength="8" autocomplete="new-password"></label>
-<button>Save changes</button>
-</form></section>
+  <p class="eyebrow">Profile</p>
+  <h1>My account</h1>
+  <p class="muted">Update your username or choose a new password. Your current password is required to save changes.</p>
+  <form method="post">
+    <label>Username<input name="username" value="{{ username }}" required minlength="3" autocomplete="username"></label>
+    <label>Current password<input type="password" name="current_password" required autocomplete="current-password"></label>
+    <label>New password <span class="muted">(leave blank to keep your current password)</span>
+      <input type="password" name="new_password" minlength="8" autocomplete="new-password">
+    </label>
+    <label>Confirm new password<input type="password" name="confirm_password" minlength="8" autocomplete="new-password"></label>
+    <button>Save changes</button>
+  </form>
+</section>
 {% endblock %}

@@ -3,29 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>{% block title %}MediStock{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230d9488'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="{{ url_for('dashboard') }}">✚ MediStock</a>
-  {% if session.get('user_id') %}
-  <nav>
-    <a href="{{ url_for('dashboard') }}">Dashboard</a>
-    <a href="{{ url_for('medicines') }}">Medicines</a>
-    <a href="{{ url_for('history') }}">Stock history</a>
-    {% if session.get('role') == 'admin' %}<a href="{{ url_for('users') }}">Users</a>{% endif %}
-    <a href="{{ url_for('account') }}">My account</a>
-    <a href="{{ url_for('logout') }}">Log out</a>
-  </nav>
-  {% endif %}
-</header>
-<main class="container">
-  {% for category, message in get_flashed_messages(with_categories=true) %}
-    <div class="flash {{ category }}">{{ message }}</div>
-  {% endfor %}
-  {% block content %}{% endblock %}
-</main>
-<footer> M<small>ediStock</small> · Local health center inventory prototype</footer>
+{% set logged_in = session.get('user_id') %}
+{% set endpoint = request.endpoint or '' %}
+{% macro icon(name) -%}
+  {%- if name == 'dashboard' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+  {%- elif name == 'medicines' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5-7-7a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+  {%- elif name == 'history' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+  {%- elif name == 'users' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+  {%- elif name == 'account' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+  {%- elif name == 'logout' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+  {%- elif name == 'menu' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  {%- elif name == 'check' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>
+  {%- elif name == 'alert' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6"/><path d="M12 16.5h.01"/></svg>
+  {%- elif name == 'box' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+  {%- elif name == 'layers' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+  {%- elif name == 'trend-down' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg>
+  {%- elif name == 'x-circle' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+  {%- endif -%}
+{%- endmacro %}
+
+{% if not logged_in %}
+<div class="auth-layout">
+  <div style="width:100%;max-width:480px">
+    <a class="auth-brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">✚</span> MediStock</a>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}">{{ icon('check' if category == 'success' else 'alert') }}{{ message }}</div>
+    {% endfor %}
+    {% block auth_content %}{% endblock %}
+  </div>
+</div>
+{% else %}
+<input type="checkbox" id="nav-toggle" aria-hidden="true">
+<div class="layout">
+  <label class="menu-toggle" for="nav-toggle" aria-label="Toggle navigation">{{ icon('menu') }}</label>
+  <label class="scrim" for="nav-toggle" aria-hidden="true"></label>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">✚</span> MediStock</a>
+    <p class="nav-label">Inventory</p>
+    <nav>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if endpoint == 'dashboard' }}">{{ icon('dashboard') }} Dashboard</a>
+      <a href="{{ url_for('medicines') }}" class="{{ 'active' if endpoint in ['medicines','add_medicine','edit_medicine','adjust_stock'] }}">{{ icon('medicines') }} Medicines</a>
+      <a href="{{ url_for('history') }}" class="{{ 'active' if endpoint == 'history' }}">{{ icon('history') }} Stock history</a>
+      {% if session.get('role') == 'admin' %}
+      <p class="nav-label">Administration</p>
+      <a href="{{ url_for('users') }}" class="{{ 'active' if endpoint in ['users','add_user'] }}">{{ icon('users') }} Users</a>
+      {% endif %}
+      <a href="{{ url_for('account') }}" class="{{ 'active' if endpoint == 'account' }}">{{ icon('account') }} My account</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <span class="avatar">{{ (session.get('username') or '?')[0]|upper }}</span>
+        <span class="who"><strong>{{ session.get('username') }}</strong><span>{{ session.get('role') }}</span></span>
+      </div>
+      <a class="logout-link" href="{{ url_for('logout') }}">{{ icon('logout') }} Log out</a>
+    </div>
+  </aside>
+  <div class="main">
+    <main class="container">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash-stack"><div class="flash {{ category }}">{{ icon('check' if category == 'success' else 'alert') }}{{ message }}</div></div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">MediStock · Local health center inventory prototype</footer>
+  </div>
+</div>
+{% endif %}
 </body>
 </html>
