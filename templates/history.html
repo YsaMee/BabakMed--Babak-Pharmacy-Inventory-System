@@ -1,5 +1,32 @@
-{% extends "base.html" %}{% block title %}Stock history · MediStock{% endblock %}
-{% block content %}<div class="page-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h1>Stock history</h1><p class="muted">Latest 200 stock changes.</p></div></div>
-<div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Medicine</th><th>Change</th><th>Resulting stock</th><th>Reason</th><th>Changed by</th></tr></thead><tbody>
-{% for s in movements %}<tr><td>{{ s.created_at }}</td><td>{{ s.generic_name }} {{ s.strength }} {{ s.dosage_form }}</td><td class="{{ 'positive' if s.change_amount > 0 else 'negative' }}">{{ '%+d'|format(s.change_amount) }}</td><td>{{ s.resulting_quantity }}</td><td>{{ s.reason }}</td><td>{{ s.username or 'Unknown' }}</td></tr>{% else %}<tr><td colspan="6" class="empty">No stock movements recorded.</td></tr>{% endfor %}
-</tbody></table></div>{% endblock %}
+{% extends "base.html" %}
+{% from "base.html" import icon %}
+{% block title %}Stock history · MediStock{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">Audit trail</p>
+    <h1>Stock history</h1>
+    <p class="muted">Latest 200 stock changes.</p>
+  </div>
+</div>
+
+<div class="panel table-wrap">
+  <table>
+    <thead><tr><th>Date</th><th>Medicine</th><th>Change</th><th>Resulting stock</th><th>Reason</th><th>Changed by</th></tr></thead>
+    <tbody>
+      {% for s in movements %}
+      <tr>
+        <td class="muted num">{{ s.created_at }}</td>
+        <td><strong>{{ s.generic_name }}</strong><small class="subline">{{ s.strength }} · {{ s.dosage_form }}</small></td>
+        <td class="{{ 'positive' if s.change_amount > 0 else 'negative' }}">{{ '%+d'|format(s.change_amount) }}</td>
+        <td class="num">{{ s.resulting_quantity }}</td>
+        <td>{{ s.reason }}</td>
+        <td>{{ s.username or 'Unknown' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="empty">{{ icon('history') }} No stock movements recorded.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
