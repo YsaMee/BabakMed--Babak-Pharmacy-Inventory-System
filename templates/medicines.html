@@ -22,7 +22,7 @@
     <thead><tr><th>Generic name / Brand</th><th>Category</th><th>Dosage form</th><th>Strength</th><th>Available stock</th><th>Status</th><th>Actions</th></tr></thead>
     <tbody>
       {% for m in medicines %}
-      <tr>
+      <tr class="medicine-detail-row">
         <td>
           <button type="button" class="medicine-name-trigger" aria-haspopup="dialog" aria-controls="medicine-detail-dialog"
             data-name="{{ m.generic_name }}" data-brand="{{ m.brand_name or '' }}"
@@ -94,6 +94,13 @@
       medicineDialog.querySelector('[data-detail="reorderLevel"]').textContent = trigger.dataset.reorderLevel;
       medicineDialog.querySelector('[data-detail="notes"]').textContent = trigger.dataset.notes || 'No notes recorded.';
       medicineDialog.showModal();
+    });
+  });
+
+  document.querySelectorAll('.medicine-detail-row').forEach((row) => {
+    row.addEventListener('click', (event) => {
+      if (event.target.closest('.actions, a, button, form, input, select, textarea')) return;
+      row.querySelector('.medicine-name-trigger').click();
     });
   });
 

@@ -364,6 +364,7 @@ th {
 }
 tbody tr { transition: background .12s ease; }
 tbody tr:hover { background: var(--surface-2); }
+tbody tr.medicine-detail-row { cursor: pointer; }
 tr:last-child td { border-bottom: 0; }
 td strong { font-weight: 600; }
 .subline { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; font-weight: 400; }
