@@ -371,6 +371,7 @@ td strong { font-weight: 600; }
 .empty svg { width: 34px; height: 34px; opacity: .4; display: block; margin: 0 auto 10px; }
 
 .actions { display: flex; gap: 14px; white-space: nowrap; }
+.actions form { margin: 0; }
 .actions a { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--brand-strong); }
 .actions a:hover { text-decoration: underline; }
 

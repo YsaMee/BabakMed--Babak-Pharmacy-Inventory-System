@@ -248,6 +248,22 @@ def edit_medicine(medicine_id):
             flash("A matching medicine record already exists.", "error")
     return render_template("medicine_form.html", medicine=medicine, heading="Edit medicine")
 
+@app.route("/medicines/<int:medicine_id>/delete", methods=["POST"])
+@admin_required
+def delete_medicine(medicine_id):
+    db = get_db()
+    try:
+        cursor = db.execute("DELETE FROM medicines WHERE id=?", (medicine_id,))
+        if cursor.rowcount == 0:
+            flash("Medicine not found.", "error")
+        else:
+            db.commit()
+            flash("Medicine deleted successfully.", "success")
+    except sqlite3.IntegrityError:
+        db.rollback()
+        flash("This medicine has stock history and cannot be deleted. Keep it for audit records; adjust its stock to zero instead.", "error")
+    return redirect(url_for("medicines"))
+
 @app.route("/medicines/<int:medicine_id>/stock", methods=["GET", "POST"])
 @admin_required
 def adjust_stock(medicine_id):

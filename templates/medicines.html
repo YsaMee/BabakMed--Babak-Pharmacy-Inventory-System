@@ -37,6 +37,9 @@
           {% if session.get('role') == 'admin' %}
             <a href="{{ url_for('edit_medicine', medicine_id=m.id) }}">Edit</a>
             <a href="{{ url_for('adjust_stock', medicine_id=m.id) }}">Adjust stock</a>
+            <form method="post" action="{{ url_for('delete_medicine', medicine_id=m.id) }}" onsubmit="return confirm('Delete this medicine? This cannot be undone.');">
+              <button class="button danger small" type="submit" aria-label="Delete {{ m.generic_name }}">Delete</button>
+            </form>
           {% else %}<span class="muted">View only</span>{% endif %}
         </td>
       </tr>
