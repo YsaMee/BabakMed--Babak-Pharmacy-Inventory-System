@@ -7,25 +7,39 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="{{ url_for('dashboard') }}">✚ MediStock</a>
+<div class="app-shell">
   {% if session.get('user_id') %}
-  <nav>
-    <a href="{{ url_for('dashboard') }}">Dashboard</a>
-    <a href="{{ url_for('medicines') }}">Medicines</a>
-    <a href="{{ url_for('history') }}">Stock history</a>
-    {% if session.get('role') == 'admin' %}<a href="{{ url_for('users') }}">Users</a>{% endif %}
-    <a href="{{ url_for('account') }}">My account</a>
-    <a href="{{ url_for('logout') }}">Log out</a>
-  </nav>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}">✚ MediStock</a>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="{{ 'active' if request.endpoint == 'medicines' or request.endpoint == 'add_medicine' or request.endpoint == 'edit_medicine' or request.endpoint == 'adjust_stock' else '' }}" href="{{ url_for('medicines') }}">Medicines</a>
+      <a class="{{ 'active' if request.endpoint == 'history' else '' }}" href="{{ url_for('history') }}">Stock history</a>
+
+      <details class="nav-section" {% if request.endpoint == 'account' or request.endpoint == 'users' or request.endpoint == 'add_user' %}open{% endif %}>
+        <summary class="nav-section-title">Settings</summary>
+        <div class="nav-submenu">
+          <a class="{{ 'active' if request.endpoint == 'account' else '' }}" href="{{ url_for('account') }}">My account</a>
+          {% if session.get('role') == 'admin' %}
+          <a class="{{ 'active' if request.endpoint == 'users' or request.endpoint == 'add_user' else '' }}" href="{{ url_for('users') }}">Users</a>
+          {% endif %}
+        </div>
+      </details>
+
+      <a href="#" onclick="window.print(); return false;">Print</a>
+    </nav>
+    <a class="logout" href="{{ url_for('logout') }}">Log out</a>
+  </aside>
   {% endif %}
-</header>
-<main class="container">
-  {% for category, message in get_flashed_messages(with_categories=true) %}
-    <div class="flash {{ category }}">{{ message }}</div>
-  {% endfor %}
-  {% block content %}{% endblock %}
-</main>
-<footer> M<small>ediStock</small> · Local health center inventory prototype</footer>
+  <div class="main-area">
+    <main class="container{% if not session.get('user_id') %} login-container{% endif %}">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    {% if session.get('user_id') %}<footer> M<small>ediStock</small> · Local health center inventory prototype</footer>{% endif %}
+  </div>
+</div>
 </body>
 </html>
