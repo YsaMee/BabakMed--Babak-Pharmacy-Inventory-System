@@ -1,4 +1,4 @@
-MEDISTOCK - OFFLINE LOCAL NETWORK STARTER
+BABAKMED - OFFLINE LOCAL NETWORK STARTER
 =========================================
 
 REQUIREMENTS
@@ -8,7 +8,7 @@ REQUIREMENTS
 
 FIRST-TIME SETUP
 1. Extract this ZIP.
-2. Open the MediStock folder in VS Code.
+2. Open the project folder in VS Code.
 3. Open Terminal > New Terminal.
 4. (Recommended) Create a virtual environment:
       py -m venv .venv
@@ -22,8 +22,8 @@ FIRST-TIME SETUP
 8. Create the first administrator account when prompted.
 
 WINDOWS DESKTOP ICON
-1. Double-click MediStock.bat in the MediStock folder.
-2. MediStock will start the server if needed and open in your browser.
+1. Double-click BabakMed.bat in the project folder.
+2. BabakMed will start the server if needed and open in your browser.
 3. Keep the server window open while using MediStock.
 
 ACCESS FROM OTHER DEVICES ON THE SAME WI-FI
@@ -38,7 +38,9 @@ IMPORTANT
 - This is an educational prototype, not yet approved for real clinical operations.
 - Use sample data while developing. Have the health center verify medicine names,
   strengths, units, and stock counts before any real use.
-- Back up medistock.db regularly. Do not delete it; it contains the inventory.
+- Back up BabakMed.db regularly. Do not delete it; it contains the inventory.
+- On first startup, an existing medistock.db is renamed to BabakMed.db. If
+  BabakMed.db already exists, it is used without replacing either database.
 - Keep the server computer physically secure and use a trusted private network.
 - Change the Flask SECRET_KEY before deployment and add HTTPS / stronger security
   before handling real operational data.

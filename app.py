@@ -26,7 +26,8 @@ except ImportError:
             return False
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-DATABASE = os.path.join(BASE_DIR, "medistock.db")
+DATABASE = os.path.join(BASE_DIR, "BabakMed.db")
+LEGACY_DATABASE = os.path.join(BASE_DIR, "medistock.db")
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "change-this-development-secret")
@@ -45,7 +46,17 @@ def close_db(error=None):
     if db is not None:
         db.close()
 
+def migrate_legacy_database():
+    if os.path.exists(DATABASE) or not os.path.exists(LEGACY_DATABASE):
+        return
+    try:
+        os.rename(LEGACY_DATABASE, DATABASE)
+    except (FileExistsError, FileNotFoundError):
+        if not os.path.exists(DATABASE):
+            raise
+
 def init_db():
+    migrate_legacy_database()
     db = sqlite3.connect(DATABASE)
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript("""

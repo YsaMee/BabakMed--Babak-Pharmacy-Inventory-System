@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>{% block title %}MediStock{% endblock %}</title>
+  <title>{% block title %}BabakMed{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@
 {% if not logged_in %}
 <div class="auth-layout">
   <div style="width:100%;max-width:480px">
-    <a class="auth-brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">✚</span> MediStock</a>
+    <a class="auth-brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">✚</span> BabakMed</a>
     {% for category, message in get_flashed_messages(with_categories=true) %}
       <div class="flash {{ category }}">{{ icon('check' if category == 'success' else 'alert') }}{{ message }}</div>
     {% endfor %}
@@ -60,7 +60,7 @@
   <label class="menu-toggle" for="nav-toggle" aria-label="Toggle navigation">{{ icon('menu') }}</label>
   <label class="scrim" for="nav-toggle" aria-hidden="true"></label>
   <aside class="sidebar">
-    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">✚</span> MediStock</a>
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">✚</span> BabakMed</a>
     <p class="nav-label">Inventory</p>
     <nav>
       <a href="{{ url_for('dashboard') }}" class="{{ 'active' if endpoint == 'dashboard' }}">{{ icon('dashboard') }} Dashboard</a>
@@ -90,7 +90,7 @@
       {% endfor %}
       {% block content %}{% endblock %}
     </main>
-    <footer class="site-footer">MediStock · Local health center inventory prototype</footer>
+    <footer class="site-footer">BabakMed · Local health center inventory prototype</footer>
   </div>
 </div>
 {% endif %}
