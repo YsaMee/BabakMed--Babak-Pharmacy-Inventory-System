@@ -46,6 +46,9 @@
   <label>Low-stock alert level
     <input type="number" min="0" name="reorder_level" value="{{ val('reorder_level', 10) }}">
   </label>
+  <label>Expiry date <span class="muted">(optional)</span>
+    <input type="date" name="expiry_date" value="{{ val('expiry_date') }}">
+  </label>
   <label class="full">Notes
     <textarea name="notes" rows="3" placeholder="Optional remarks…">{{ val('notes') }}</textarea>
   </label>

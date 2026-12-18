@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from datetime import datetime
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash, g
 try:
@@ -65,6 +66,7 @@ def init_db():
         quantity INTEGER NOT NULL DEFAULT 0 CHECK(quantity >= 0),
         reorder_level INTEGER NOT NULL DEFAULT 10 CHECK(reorder_level >= 0),
         notes TEXT DEFAULT '',
+        expiry_date TEXT,
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
         updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
         UNIQUE(generic_name, brand_name, strength, dosage_form)
@@ -83,6 +85,8 @@ def init_db():
     columns = [row[1] for row in db.execute("PRAGMA table_info(medicines)").fetchall()]
     if "category" not in columns:
         db.execute("ALTER TABLE medicines ADD COLUMN category TEXT NOT NULL DEFAULT 'Other'")
+    if "expiry_date" not in columns:
+        db.execute("ALTER TABLE medicines ADD COLUMN expiry_date TEXT")
     db.commit()
     db.close()
 
@@ -205,13 +209,16 @@ def add_medicine():
         if not data["generic_name"] or not data["strength"] or not data["dosage_form"]:
             flash("Generic name, strength, and dosage form are required.", "error")
             return render_template("medicine_form.html", medicine=data, heading="Add medicine")
+        if not valid_expiry_date(data["expiry_date"]):
+            flash("Enter a valid expiry date or leave it blank.", "error")
+            return render_template("medicine_form.html", medicine=data, heading="Add medicine")
         db = get_db()
         try:
             cur = db.execute("""INSERT INTO medicines
-                (generic_name,brand_name,strength,dosage_form,unit,quantity,reorder_level,notes)
-                VALUES(?,?,?,?,?,?,?,?)""",
+                (generic_name,brand_name,strength,dosage_form,unit,quantity,reorder_level,notes,expiry_date)
+                VALUES(?,?,?,?,?,?,?,?,?)""",
                 (data["generic_name"], data["brand_name"], data["strength"], data["dosage_form"],
-                 data["unit"], data["quantity"], data["reorder_level"], data["notes"]))
+                 data["unit"], data["quantity"], data["reorder_level"], data["notes"], data["expiry_date"]))
             if data["quantity"] > 0:
                 db.execute("""INSERT INTO stock_movements
                     (medicine_id,change_amount,resulting_quantity,reason,changed_by)
@@ -239,8 +246,17 @@ def medicine_form_data():
         "unit": request.form.get("unit", "pieces").strip() or "pieces",
         "quantity": integer("quantity", 0),
         "reorder_level": integer("reorder_level", 10),
-        "notes": request.form.get("notes", "").strip()
+        "notes": request.form.get("notes", "").strip(),
+        "expiry_date": request.form.get("expiry_date", "").strip()
     }
+
+def valid_expiry_date(value):
+    if not value:
+        return True
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").date().isoformat() == value
+    except ValueError:
+        return False
 
 @app.route("/medicines/<int:medicine_id>/edit", methods=["GET", "POST"])
 @admin_required
@@ -255,11 +271,14 @@ def edit_medicine(medicine_id):
         if not data["generic_name"] or not data["strength"] or not data["dosage_form"]:
             flash("Generic name, strength, and dosage form are required.", "error")
             return render_template("medicine_form.html", medicine=data, heading="Edit medicine")
+        if not valid_expiry_date(data["expiry_date"]):
+            flash("Enter a valid expiry date or leave it blank.", "error")
+            return render_template("medicine_form.html", medicine=data, heading="Edit medicine")
         try:
             db.execute("""UPDATE medicines SET category=?,generic_name=?,brand_name=?,strength=?,dosage_form=?,
-                unit=?,reorder_level=?,notes=?,updated_at=CURRENT_TIMESTAMP WHERE id=?""",
+                unit=?,reorder_level=?,notes=?,expiry_date=?,updated_at=CURRENT_TIMESTAMP WHERE id=?""",
                 (data["category"],data["generic_name"],data["brand_name"],data["strength"],data["dosage_form"],
-                 data["unit"],data["reorder_level"],data["notes"],medicine_id))
+                 data["unit"],data["reorder_level"],data["notes"],data["expiry_date"],medicine_id))
             db.commit()
             flash("Medicine details updated. Use Adjust stock to change quantity.", "success")
             return redirect(url_for("medicines"))

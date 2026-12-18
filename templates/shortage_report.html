@@ -24,7 +24,7 @@
 
 <div class="panel table-wrap">
   <table>
-    <thead><tr><th>Medicine</th><th>Category</th><th>Strength / form</th><th>Current stock</th><th>Reorder level</th><th>Status</th></tr></thead>
+    <thead><tr><th>Medicine</th><th>Category</th><th>Strength / form</th><th>Current stock</th><th>Reorder level</th><th>Expiry date</th><th>Status</th></tr></thead>
     <tbody>
       {% for m in medicines %}
       <tr>
@@ -33,13 +33,14 @@
         <td>{{ m.strength }} · {{ m.dosage_form }}</td>
         <td class="num">{{ m.quantity }} {{ m.unit }}</td>
         <td class="num">{{ m.reorder_level }} {{ m.unit }}</td>
+        <td class="num">{{ m.expiry_date or 'Not recorded' }}</td>
         <td>
           {% if m.quantity == 0 %}<span class="pill red">Out of stock</span>
           {% else %}<span class="pill amber">Low stock</span>{% endif %}
         </td>
       </tr>
       {% else %}
-      <tr><td colspan="6" class="empty">{{ icon('check') }} No shortages. Every medicine is above its reorder level.</td></tr>
+      <tr><td colspan="7" class="empty">{{ icon('check') }} No shortages. Every medicine is above its reorder level.</td></tr>
       {% endfor %}
     </tbody>
   </table>

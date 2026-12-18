@@ -51,6 +51,7 @@ UPDATED INVENTORY FIELDS
 - Medication category
 - Generic name shown first, with brand name directly underneath
 - Dosage form and dosage strength shown as separate fields
+- Optional expiry date
 - Search matches generic name, brand, category, strength, and dosage form
 
 REPORTS
