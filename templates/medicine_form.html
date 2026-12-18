@@ -16,10 +16,32 @@
 </div>
 
 <form class="panel form-grid" method="post">
+  {% set categories = [
+    'Anti-asthma',
+    'Analgesic/Antipyretic',
+    'TB Meds',
+    'Analgesic',
+    'Pain Reliever',
+    'NSAID (Non-Steroidal Anti-Inflammatory Drug)',
+    'Anticholinergic',
+    'Antidiarrheal',
+    'Gastrokinetic',
+    'Mucolytics/Cough',
+    'Vitamins',
+    'Mucolytics',
+    'Multivitamins',
+    'Antacid',
+    'Diuretics',
+    'Other'
+  ] %}
+  {% set selected_category = val('category', 'Other') %}
   <label>Medication category *
     <select name="category" required>
-      {% for v in ['Analgesic / Pain reliever','Antibiotic','Antihistamine / Allergy','Antipyretic / Fever reducer','Antihypertensive / Blood pressure','Antidiabetic','Dextrose','Oral rehydration salts','Vitamins and supplements','Antacid / Gastrointestinal','Respiratory','Dermatologic / Skin','First aid / Topical antiseptic','Other'] %}
-      <option {% if val('category','Other') == v %}selected{% endif %}>{{ v }}</option>
+      {% if selected_category not in categories %}
+      <option selected>{{ selected_category }}</option>
+      {% endif %}
+      {% for v in categories %}
+      <option {% if selected_category == v %}selected{% endif %}>{{ v }}</option>
       {% endfor %}
     </select>
   </label>

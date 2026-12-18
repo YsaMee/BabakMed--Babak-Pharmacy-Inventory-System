@@ -48,7 +48,11 @@ IMPORTANT
   to the same Wi-Fi/LAN to share the central database.
 
 UPDATED INVENTORY FIELDS
-- Medication category
+- Medication category choices match the labels photographed at the small pharmacy:
+  Anti-asthma, Analgesic/Antipyretic, TB Meds, Analgesic, Pain Reliever, NSAID
+  (Non-Steroidal Anti-Inflammatory Drug), Anticholinergic, Antidiarrheal,
+  Gastrokinetic, Mucolytics/Cough, Vitamins, Mucolytics, Multivitamins, Antacid,
+  Diuretics, and Other
 - Generic name shown first, with brand name directly underneath
 - Dosage form and dosage strength shown as separate fields
 - Optional expiry date
