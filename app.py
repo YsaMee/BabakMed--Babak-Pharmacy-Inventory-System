@@ -185,10 +185,14 @@ def dashboard():
     units = db.execute("SELECT COALESCE(SUM(quantity),0) FROM medicines").fetchone()[0]
     low = db.execute("SELECT COUNT(*) FROM medicines WHERE quantity > 0 AND quantity <= reorder_level").fetchone()[0]
     out = db.execute("SELECT COUNT(*) FROM medicines WHERE quantity = 0").fetchone()[0]
+    expired = db.execute(
+        "SELECT COUNT(*) FROM medicines WHERE expiry_date IS NOT NULL AND expiry_date != '' AND expiry_date < ?",
+        (date.today().isoformat(),),
+    ).fetchone()[0]
     recent = db.execute("""SELECT m.*, s.created_at AS movement_date, s.change_amount, s.reason
                            FROM stock_movements s JOIN medicines m ON m.id=s.medicine_id
                            ORDER BY s.id DESC LIMIT 5""").fetchall()
-    return render_template("dashboard.html", total=total, units=units, low=low, out=out, recent=recent)
+    return render_template("dashboard.html", total=total, units=units, low=low, out=out, expired=expired, recent=recent)
 
 @app.route("/reports/stock")
 @login_required
@@ -213,13 +217,22 @@ def shortage_report():
 @login_required
 def medicines():
     q = request.args.get("q", "").strip()
+    expired_only = request.args.get("expired") == "1"
     db = get_db()
-    rows = db.execute("""SELECT * FROM medicines
-                         WHERE generic_name LIKE ? OR brand_name LIKE ? OR strength LIKE ?
-                            OR category LIKE ? OR dosage_form LIKE ? OR description LIKE ?
-                         ORDER BY generic_name, strength""",
-                      (f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%")).fetchall()
-    return render_template("medicines.html", medicines=rows, q=q)
+    if expired_only:
+        rows = db.execute(
+            """SELECT * FROM medicines
+               WHERE expiry_date IS NOT NULL AND expiry_date != '' AND expiry_date < ?
+               ORDER BY expiry_date, generic_name, strength""",
+            (date.today().isoformat(),),
+        ).fetchall()
+    else:
+        rows = db.execute("""SELECT * FROM medicines
+                             WHERE generic_name LIKE ? OR brand_name LIKE ? OR strength LIKE ?
+                                OR category LIKE ? OR dosage_form LIKE ? OR description LIKE ?
+                             ORDER BY generic_name, strength""",
+                          (f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%")).fetchall()
+    return render_template("medicines.html", medicines=rows, q=q, expired_only=expired_only)
 
 @app.route("/medicines/add", methods=["GET", "POST"])
 @admin_required

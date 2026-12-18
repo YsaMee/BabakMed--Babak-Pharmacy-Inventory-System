@@ -344,6 +344,55 @@ h2 { font-size: 17px; font-weight: 700; margin: 0; }
 .stat.warning strong { color: var(--amber); }
 .stat.danger strong { color: var(--red); }
 
+/* ---------- Expired medicine alert ---------- */
+.expired-alert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -10px 0 26px;
+  padding: 14px 16px;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius);
+  background: #fff7f7;
+  color: var(--red);
+  box-shadow: var(--shadow-sm);
+}
+.expired-alert-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--red-bg);
+}
+.expired-alert-icon svg { width: 20px; height: 20px; }
+.expired-alert-copy { display: grid; gap: 2px; min-width: 0; }
+.expired-alert-copy strong { color: #991b1b; font-size: 14px; }
+.expired-alert-copy small { color: #7f1d1d; font-size: 12.5px; }
+.expired-alert-action {
+  margin-left: auto;
+  flex-shrink: 0;
+  background: var(--red);
+  padding: 8px 13px;
+  font-size: 13px;
+}
+.expired-alert-action:hover { background: #991b1b; }
+.expired-filter-banner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fff7f7;
+  color: #991b1b;
+  font-size: 13px;
+}
+.expired-filter-banner svg { width: 18px; height: 18px; }
+.expired-filter-banner a { margin-left: auto; font-weight: 700; }
+
 /* ---------- Dashboard report shortcuts ---------- */
 .report-shortcuts {
   display: grid;
@@ -682,6 +731,8 @@ label .muted { font-weight: 400; }
   .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .stat { padding: 14px 16px; }
   .stat strong { font-size: 24px; }
+  .expired-alert { align-items: flex-start; flex-wrap: wrap; }
+  .expired-alert-action { width: 100%; margin-left: 52px; }
   .report-shortcuts { grid-template-columns: 1fr; gap: 10px; }
   .form-grid { grid-template-columns: 1fr; padding: 18px; }
   .form-grid .full, .form-actions { grid-column: auto; }

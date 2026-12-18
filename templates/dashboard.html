@@ -30,6 +30,17 @@
   </div>
 </div>
 
+{% if expired > 0 %}
+<section class="expired-alert" role="alert" aria-label="Expired medicines">
+  <span class="expired-alert-icon">{{ icon('alert') }}</span>
+  <div class="expired-alert-copy">
+    <strong>{{ expired }} expired medicine{{ 's' if expired != 1 else '' }}</strong>
+    <small>Review these records and remove or update them from stock.</small>
+  </div>
+  <a class="button expired-alert-action" href="{{ url_for('medicines', expired=1) }}">View expired</a>
+</section>
+{% endif %}
+
 <section class="report-shortcuts" aria-label="Quick access reports">
   <a class="report-card" href="{{ url_for('stock_report') }}">
     <span class="report-icon blue">{{ icon('layers') }}</span>

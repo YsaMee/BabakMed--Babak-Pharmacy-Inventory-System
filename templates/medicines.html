@@ -5,17 +5,25 @@
 <div class="page-heading">
   <div>
     <p class="eyebrow">Inventory</p>
-    <h1>Medicines</h1>
-    <p class="muted">Search by generic name, brand, or strength.</p>
+    <h1>{{ 'Expired medicines' if expired_only else 'Medicines' }}</h1>
+    <p class="muted">{{ 'Review medicine records whose expiry date has passed.' if expired_only else 'Search by generic name, brand, or strength.' }}</p>
   </div>
   {% if session.get('role') == 'admin' %}<a class="button" href="{{ url_for('add_medicine') }}">＋ Add medicine</a>{% endif %}
 </div>
 
+{% if expired_only %}
+<div class="expired-filter-banner">
+  {{ icon('alert') }}
+  <strong>Showing expired medicines</strong>
+  <a href="{{ url_for('medicines') }}">Clear filter</a>
+</div>
+{% else %}
 <form class="search" method="get">
   <input name="q" value="{{ q }}" placeholder="e.g. Paracetamol, 500 mg, Antibiotic…" aria-label="Search medicines">
   <button>Search</button>
   {% if q %}<a class="button secondary" href="{{ url_for('medicines') }}">Clear</a>{% endif %}
 </form>
+{% endif %}
 
 <div class="panel table-wrap">
   <table>
