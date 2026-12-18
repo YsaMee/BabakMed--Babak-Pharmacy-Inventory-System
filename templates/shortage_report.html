@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "base.html" import icon %}
+{% block title %}Shortage list · MediStock{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">Reports</p>
+    <h1>Shortage list</h1>
+    <p class="muted">Medicines at or below their configured reorder level.</p>
+  </div>
+  <a class="button secondary" href="{{ url_for('stock_report') }}">{{ icon('layers') }} Full stock report</a>
+</div>
+
+<div class="stats">
+  <div class="stat danger">
+    <div class="stat-head"><span>Out of stock</span>{{ icon('x-circle') }}</div>
+    <strong>{{ out }}</strong>
+  </div>
+  <div class="stat warning">
+    <div class="stat-head"><span>Low stock</span>{{ icon('trend-down') }}</div>
+    <strong>{{ low }}</strong>
+  </div>
+</div>
+
+<div class="panel table-wrap">
+  <table>
+    <thead><tr><th>Medicine</th><th>Category</th><th>Strength / form</th><th>Current stock</th><th>Reorder level</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for m in medicines %}
+      <tr>
+        <td><strong>{{ m.generic_name }}</strong>{% if m.brand_name %}<small class="subline">Brand: {{ m.brand_name }}</small>{% endif %}</td>
+        <td><span class="pill neutral">{{ m.category }}</span></td>
+        <td>{{ m.strength }} · {{ m.dosage_form }}</td>
+        <td class="num">{{ m.quantity }} {{ m.unit }}</td>
+        <td class="num">{{ m.reorder_level }} {{ m.unit }}</td>
+        <td>
+          {% if m.quantity == 0 %}<span class="pill red">Out of stock</span>
+          {% else %}<span class="pill amber">Low stock</span>{% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="empty">{{ icon('check') }} No shortages. Every medicine is above its reorder level.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

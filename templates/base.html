@@ -65,7 +65,10 @@
     <nav>
       <a href="{{ url_for('dashboard') }}" class="{{ 'active' if endpoint == 'dashboard' }}">{{ icon('dashboard') }} Dashboard</a>
       <a href="{{ url_for('medicines') }}" class="{{ 'active' if endpoint in ['medicines','add_medicine','edit_medicine','adjust_stock'] }}">{{ icon('medicines') }} Medicines</a>
-      <a href="{{ url_for('history') }}" class="{{ 'active' if endpoint == 'history' }}">{{ icon('history') }} Stock history</a>
+      <a href="{{ url_for('history') }}" class="{{ 'active' if endpoint == 'history' }}">{{ icon('history') }} Audit history</a>
+      <p class="nav-label">Reports</p>
+      <a href="{{ url_for('stock_report') }}" class="{{ 'active' if endpoint == 'stock_report' }}">{{ icon('layers') }} Stock report</a>
+      <a href="{{ url_for('shortage_report') }}" class="{{ 'active' if endpoint == 'shortage_report' }}">{{ icon('trend-down') }} Shortage list</a>
       {% if session.get('role') == 'admin' %}
       <p class="nav-label">Administration</p>
       <a href="{{ url_for('users') }}" class="{{ 'active' if endpoint in ['users','add_user'] }}">{{ icon('users') }} Users</a>

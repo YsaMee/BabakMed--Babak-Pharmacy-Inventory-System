@@ -52,3 +52,10 @@ UPDATED INVENTORY FIELDS
 - Generic name shown first, with brand name directly underneath
 - Dosage form and dosage strength shown as separate fields
 - Search matches generic name, brand, category, strength, and dosage form
+
+REPORTS
+- Use the dashboard quick-access cards for the current stock report, audit history,
+  and shortage list.
+- The shortage list includes medicines at or below their reorder level, including
+  out-of-stock medicines.
+- Audit history displays the latest 200 recorded stock changes.

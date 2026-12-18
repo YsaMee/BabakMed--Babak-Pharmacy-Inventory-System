@@ -30,10 +30,28 @@
   </div>
 </div>
 
+<section class="report-shortcuts" aria-label="Quick access reports">
+  <a class="report-card" href="{{ url_for('stock_report') }}">
+    <span class="report-icon blue">{{ icon('layers') }}</span>
+    <span class="report-card-copy"><strong>Stock report</strong><small>View every medicine and current quantity</small></span>
+    <span class="report-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="report-card" href="{{ url_for('history') }}">
+    <span class="report-icon teal">{{ icon('history') }}</span>
+    <span class="report-card-copy"><strong>Audit history</strong><small>Review recent stock changes, reasons, and users</small></span>
+    <span class="report-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="report-card" href="{{ url_for('shortage_report') }}">
+    <span class="report-icon amber">{{ icon('trend-down') }}</span>
+    <span class="report-card-copy"><strong>Shortage list</strong><small>{{ low + out }} medicines at or below reorder level</small></span>
+    <span class="report-arrow" aria-hidden="true">→</span>
+  </a>
+</section>
+
 <section class="panel">
   <div class="panel-heading">
     <h2>Recent stock activity</h2>
-    <a href="{{ url_for('history') }}">Full history →</a>
+    <a href="{{ url_for('history') }}">Audit history →</a>
   </div>
   {% if recent %}
   <div class="table-wrap">

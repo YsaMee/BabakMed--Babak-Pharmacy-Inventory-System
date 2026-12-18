@@ -166,6 +166,25 @@ def dashboard():
                            ORDER BY s.id DESC LIMIT 5""").fetchall()
     return render_template("dashboard.html", total=total, units=units, low=low, out=out, recent=recent)
 
+@app.route("/reports/stock")
+@login_required
+def stock_report():
+    db = get_db()
+    rows = db.execute("""SELECT * FROM medicines
+                         ORDER BY category, generic_name, strength, dosage_form""").fetchall()
+    return render_template("stock_report.html", medicines=rows)
+
+@app.route("/reports/shortages")
+@login_required
+def shortage_report():
+    db = get_db()
+    rows = db.execute("""SELECT * FROM medicines
+                         WHERE quantity <= reorder_level
+                         ORDER BY CASE WHEN quantity = 0 THEN 0 ELSE 1 END,
+                                  quantity, generic_name, strength""").fetchall()
+    out = sum(1 for row in rows if row["quantity"] == 0)
+    return render_template("shortage_report.html", medicines=rows, out=out, low=len(rows) - out)
+
 @app.route("/medicines")
 @login_required
 def medicines():

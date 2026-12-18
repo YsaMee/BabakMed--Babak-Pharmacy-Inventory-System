@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "base.html" import icon %}
+{% block title %}Stock report · MediStock{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">Reports</p>
+    <h1>Stock report</h1>
+    <p class="muted">Current on-hand quantities and reorder levels for all medicines.</p>
+  </div>
+  <a class="button secondary" href="{{ url_for('medicines') }}">{{ icon('medicines') }} Medicines</a>
+</div>
+
+<div class="panel table-wrap">
+  <table>
+    <thead><tr><th>Medicine</th><th>Category</th><th>Strength / form</th><th>Current stock</th><th>Reorder level</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for m in medicines %}
+      <tr>
+        <td><strong>{{ m.generic_name }}</strong>{% if m.brand_name %}<small class="subline">Brand: {{ m.brand_name }}</small>{% endif %}</td>
+        <td><span class="pill neutral">{{ m.category }}</span></td>
+        <td>{{ m.strength }} · {{ m.dosage_form }}</td>
+        <td class="num">{{ m.quantity }} {{ m.unit }}</td>
+        <td class="num">{{ m.reorder_level }} {{ m.unit }}</td>
+        <td>
+          {% if m.quantity == 0 %}<span class="pill red">Out of stock</span>
+          {% elif m.quantity <= m.reorder_level %}<span class="pill amber">Low stock</span>
+          {% else %}<span class="pill green">Available</span>{% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="empty">{{ icon('layers') }} No medicines have been added.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
