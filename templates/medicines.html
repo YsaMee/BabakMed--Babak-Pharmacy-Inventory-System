@@ -37,6 +37,7 @@
         <td class="num">{{ m.strength }}</td>
         <td class="num">{{ m.quantity }} {{ m.unit }}</td>
         <td>
+          {% if m.expiry_date and m.expiry_date < today %}<span class="pill red">Expired</span>{% endif %}
           {% if m.quantity == 0 %}<span class="pill red">Out of stock</span>
           {% elif m.quantity <= m.reorder_level %}<span class="pill amber">Low stock</span>
           {% else %}<span class="pill green">Available</span>{% endif %}

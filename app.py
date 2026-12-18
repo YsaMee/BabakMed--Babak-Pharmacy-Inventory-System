@@ -1,6 +1,6 @@
 import os
 import sqlite3
-from datetime import datetime
+from datetime import date, datetime
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash, g
 try:
@@ -45,6 +45,10 @@ def close_db(error=None):
     db = g.pop("db", None)
     if db is not None:
         db.close()
+
+@app.context_processor
+def inject_current_date():
+    return {"today": date.today().isoformat()}
 
 def migrate_legacy_database():
     if os.path.exists(DATABASE) or not os.path.exists(LEGACY_DATABASE):

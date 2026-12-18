@@ -113,6 +113,19 @@ a { color: var(--brand-strong); }
   color: var(--brand-ink);
   font-weight: 600;
 }
+.sidebar-clock {
+  padding: 14px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+.sidebar-clock time { display: grid; gap: 3px; }
+.sidebar-clock [data-clock-time] {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
 .sidebar-footer {
   margin-top: auto;
   padding: 12px 10px 0;

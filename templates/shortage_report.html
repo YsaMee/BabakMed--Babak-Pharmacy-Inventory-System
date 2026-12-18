@@ -35,6 +35,7 @@
         <td class="num">{{ m.reorder_level }} {{ m.unit }}</td>
         <td class="num">{{ m.expiry_date or 'Not recorded' }}</td>
         <td>
+          {% if m.expiry_date and m.expiry_date < today %}<span class="pill red">Expired</span>{% endif %}
           {% if m.quantity == 0 %}<span class="pill red">Out of stock</span>
           {% else %}<span class="pill amber">Low stock</span>{% endif %}
         </td>

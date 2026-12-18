@@ -57,8 +57,10 @@ UPDATED INVENTORY FIELDS
   Diuretics, and Other
 - Generic name shown first, with brand name directly underneath
 - Dosage form and dosage strength shown as separate fields
-- Optional expiry date
+- Optional expiry date; medicines past their expiry date are marked Expired in
+  the inventory and stock reports, alongside their stock-level status
 - Search matches generic name, brand, category, strength, and dosage form
+- The sidebar shows the local date and time
 
 REPORTS
 - Use the dashboard quick-access cards for the current stock report, audit history,
