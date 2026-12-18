@@ -22,9 +22,8 @@ FIRST-TIME SETUP
 8. Create the first administrator account when prompted.
 
 WINDOWS DESKTOP ICON
-1. Double-click BabakMed.bat in the project folder.
-2. BabakMed will start the server if needed and open in your browser.
-3. Keep the server window open while using MediStock.
+This starter project does not include a desktop launcher. Start it with `py app.py`
+from the project folder and keep the server window open while using BabakMed.
 
 ACCESS FROM OTHER DEVICES ON THE SAME WI-FI
 1. Keep the main computer running and connected to the local Wi-Fi.
@@ -39,8 +38,9 @@ IMPORTANT
 - Use sample data while developing. Have the health center verify medicine names,
   strengths, units, and stock counts before any real use.
 - Back up BabakMed.db regularly. Do not delete it; it contains the inventory.
-- On first startup, an existing medistock.db is renamed to BabakMed.db. If
-  BabakMed.db already exists, it is used without replacing either database.
+- Close any running server before the first startup of this version. An existing
+  medistock.db is renamed to BabakMed.db. If BabakMed.db already exists, it is
+  used without replacing either database.
 - Keep the server computer physically secure and use a trusted private network.
 - Change the Flask SECRET_KEY before deployment and add HTTPS / stronger security
   before handling real operational data.
