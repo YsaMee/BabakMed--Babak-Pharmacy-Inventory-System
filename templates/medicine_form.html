@@ -17,6 +17,19 @@
 
 <form class="panel form-grid" method="post">
   {% set categories = [
+    'Analgesic / Pain reliever',
+    'Antibiotic',
+    'Antihistamine / Allergy',
+    'Antipyretic / Fever reducer',
+    'Antihypertensive / Blood pressure',
+    'Antidiabetic',
+    'Dextrose',
+    'Oral rehydration salts',
+    'Vitamins and supplements',
+    'Antacid / Gastrointestinal',
+    'Respiratory',
+    'Dermatologic / Skin',
+    'First aid / Topical antiseptic',
     'Anti-asthma',
     'Analgesic/Antipyretic',
     'TB Meds',
@@ -71,8 +84,8 @@
   <label>Expiry date <span class="muted">(optional)</span>
     <input type="date" name="expiry_date" value="{{ val('expiry_date') }}">
   </label>
-  <label class="full">Notes
-    <textarea name="notes" rows="3" placeholder="Optional remarks…">{{ val('notes') }}</textarea>
+  <label class="full">Description
+    <textarea name="description" rows="3" placeholder="Optional medicine description…">{{ val('description') }}</textarea>
   </label>
   <div class="form-actions">
     <a class="button secondary" href="{{ url_for('medicines') }}">Cancel</a>

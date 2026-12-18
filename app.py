@@ -76,7 +76,7 @@ def init_db():
         unit TEXT NOT NULL DEFAULT 'pieces',
         quantity INTEGER NOT NULL DEFAULT 0 CHECK(quantity >= 0),
         reorder_level INTEGER NOT NULL DEFAULT 10 CHECK(reorder_level >= 0),
-        notes TEXT DEFAULT '',
+        description TEXT DEFAULT '',
         expiry_date TEXT,
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
         updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -98,6 +98,11 @@ def init_db():
         db.execute("ALTER TABLE medicines ADD COLUMN category TEXT NOT NULL DEFAULT 'Other'")
     if "expiry_date" not in columns:
         db.execute("ALTER TABLE medicines ADD COLUMN expiry_date TEXT")
+    if "description" not in columns:
+        if "notes" in columns:
+            db.execute("ALTER TABLE medicines RENAME COLUMN notes TO description")
+        else:
+            db.execute("ALTER TABLE medicines ADD COLUMN description TEXT DEFAULT ''")
     db.commit()
     db.close()
 
@@ -207,9 +212,9 @@ def medicines():
     db = get_db()
     rows = db.execute("""SELECT * FROM medicines
                          WHERE generic_name LIKE ? OR brand_name LIKE ? OR strength LIKE ?
-                            OR category LIKE ? OR dosage_form LIKE ?
+                            OR category LIKE ? OR dosage_form LIKE ? OR description LIKE ?
                          ORDER BY generic_name, strength""",
-                      (f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%")).fetchall()
+                      (f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%")).fetchall()
     return render_template("medicines.html", medicines=rows, q=q)
 
 @app.route("/medicines/add", methods=["GET", "POST"])
@@ -226,10 +231,10 @@ def add_medicine():
         db = get_db()
         try:
             cur = db.execute("""INSERT INTO medicines
-                (generic_name,brand_name,strength,dosage_form,unit,quantity,reorder_level,notes,expiry_date)
-                VALUES(?,?,?,?,?,?,?,?,?)""",
-                (data["generic_name"], data["brand_name"], data["strength"], data["dosage_form"],
-                 data["unit"], data["quantity"], data["reorder_level"], data["notes"], data["expiry_date"]))
+                (category,generic_name,brand_name,strength,dosage_form,unit,quantity,reorder_level,description,expiry_date)
+                VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                (data["category"], data["generic_name"], data["brand_name"], data["strength"], data["dosage_form"],
+                 data["unit"], data["quantity"], data["reorder_level"], data["description"], data["expiry_date"]))
             if data["quantity"] > 0:
                 db.execute("""INSERT INTO stock_movements
                     (medicine_id,change_amount,resulting_quantity,reason,changed_by)
@@ -257,7 +262,7 @@ def medicine_form_data():
         "unit": request.form.get("unit", "pieces").strip() or "pieces",
         "quantity": integer("quantity", 0),
         "reorder_level": integer("reorder_level", 10),
-        "notes": request.form.get("notes", "").strip(),
+        "description": request.form.get("description", "").strip(),
         "expiry_date": request.form.get("expiry_date", "").strip()
     }
 
@@ -287,9 +292,9 @@ def edit_medicine(medicine_id):
             return render_template("medicine_form.html", medicine=data, heading="Edit medicine")
         try:
             db.execute("""UPDATE medicines SET category=?,generic_name=?,brand_name=?,strength=?,dosage_form=?,
-                unit=?,reorder_level=?,notes=?,expiry_date=?,updated_at=CURRENT_TIMESTAMP WHERE id=?""",
+                unit=?,reorder_level=?,description=?,expiry_date=?,updated_at=CURRENT_TIMESTAMP WHERE id=?""",
                 (data["category"],data["generic_name"],data["brand_name"],data["strength"],data["dosage_form"],
-                 data["unit"],data["reorder_level"],data["notes"],data["expiry_date"],medicine_id))
+                 data["unit"],data["reorder_level"],data["description"],data["expiry_date"],medicine_id))
             db.commit()
             flash("Medicine details updated. Use Adjust stock to change quantity.", "success")
             return redirect(url_for("medicines"))

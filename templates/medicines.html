@@ -29,7 +29,7 @@
             data-category="{{ m.category }}" data-strength="{{ m.strength }}"
             data-form="{{ m.dosage_form }}" data-stock="{{ m.quantity }} {{ m.unit }}"
             data-reorder-level="{{ m.reorder_level }} {{ m.unit }}" data-expiry-date="{{ m.expiry_date or '' }}"
-            data-notes="{{ m.notes or '' }}">{{ m.generic_name }}</button>
+            data-description="{{ m.description or '' }}">{{ m.generic_name }}</button>
           {% if m.brand_name %}<small class="subline">Brand: {{ m.brand_name }}</small>{% else %}<small class="subline">No brand recorded</small>{% endif %}
         </td>
         <td><span class="pill neutral">{{ m.category }}</span></td>
@@ -75,9 +75,9 @@
     <div><dt>Low-stock alert</dt><dd data-detail="reorderLevel"></dd></div>
     <div><dt>Expiry date</dt><dd data-detail="expiryDate"></dd></div>
   </dl>
-  <section class="medicine-notes">
-    <h3>Notes</h3>
-    <p data-detail="notes"></p>
+  <section class="medicine-description">
+    <h3>Description</h3>
+    <p data-detail="description"></p>
   </section>
 </dialog>
 
@@ -95,7 +95,7 @@
       medicineDialog.querySelector('[data-detail="stock"]').textContent = trigger.dataset.stock;
       medicineDialog.querySelector('[data-detail="reorderLevel"]').textContent = trigger.dataset.reorderLevel;
       medicineDialog.querySelector('[data-detail="expiryDate"]').textContent = trigger.dataset.expiryDate || 'Not recorded';
-      medicineDialog.querySelector('[data-detail="notes"]').textContent = trigger.dataset.notes || 'No notes recorded.';
+      medicineDialog.querySelector('[data-detail="description"]').textContent = trigger.dataset.description || 'No description recorded.';
       medicineDialog.showModal();
     });
   });

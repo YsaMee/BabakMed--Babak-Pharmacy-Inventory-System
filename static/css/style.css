@@ -453,9 +453,9 @@ td strong { font-weight: 600; }
 .medicine-detail-grid div { min-width: 0; }
 .medicine-detail-grid dt { color: var(--muted); font-size: 12px; font-weight: 600; }
 .medicine-detail-grid dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
-.medicine-notes { padding: 14px 16px; border-radius: var(--radius-sm); background: var(--surface-2); }
-.medicine-notes h3 { margin: 0 0 5px; font-size: 13px; }
-.medicine-notes p { margin: 0; color: var(--muted); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.medicine-description { padding: 14px 16px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.medicine-description h3 { margin: 0 0 5px; font-size: 13px; }
+.medicine-description p { margin: 0; color: var(--muted); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .actions { display: flex; gap: 14px; white-space: nowrap; }
 .actions form { margin: 0; }
